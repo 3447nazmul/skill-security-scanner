@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.1.0 - 2026-11-26
+
+Initial release.
+
+- Six-gate install gate: inventory, static scan via the Verified
+  Skill Auditor, unicode decode and re-scan, provenance and
+  typosquat checks, claims and QC extraction, sandboxed
+  functional tests, and multi-skill composition check.
+- Hash-bound install lifecycle: approve by folder hash, install
+  exactly the approved bytes, pin in skills.lock.json, verify
+  drift, re-scan on update.
+- Seven stdlib-only scripts, no network, no API key.
+- Three worked examples with scan reports: clean (PASS),
+  injected (BLOCK), fake-proof (WARN/BLOCK).
+- Verdict policy with per-finding waivers: one finding, one
+  exact content hash, a reason, an expiry, a human, an audit
+  record; never for critical exfiltration.
