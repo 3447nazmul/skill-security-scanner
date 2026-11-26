@@ -1,0 +1,6 @@
+name: "clean-skill"
+title: "Clean Skill"
+description: "Check arithmetic results with a tiny pure function. No network, no files, no credentials."
+category: "Examples"
+include_in_prompt: true
+version: "0.1.0"
