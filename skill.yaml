@@ -1,0 +1,6 @@
+name: "skill-security-scanner"
+title: "Skill Security Scanner"
+description: "The install gate for third-party agent skills: scan every skill before it is trusted, approve the exact content by hash, install exactly the approved bytes, pin them in a lockfile, and re-verify for drift. Static scan, unicode smuggling decode, provenance and typosquat checks, claims and QC review, sandboxed functional tests, multi-skill composition check, and a hash-bound install lifecycle."
+category: "Security"
+include_in_prompt: true
+version: "0.1.0"
