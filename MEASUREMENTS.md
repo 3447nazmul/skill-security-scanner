@@ -1,0 +1,73 @@
+# Measurements
+
+Real runs, 2026-11-26. No estimates, no rounded claims.
+
+## Test suite
+
+Command: `python3 -m unittest discover -s tests` from the
+skill root. Standard library only.
+
+- Run 1: 48 tests, OK, 11.7s (after 3 bug fixes, see
+  review-notes.md).
+- Run 2: 48 tests, OK, 10.7s.
+- Run 3: 48 tests, OK, 10.9s.
+- Run 4: 48 tests, OK, 10.7s.
+
+48 tests across 8 files: docs 7, unicode scanner 7, gates 7,
+provenance 7, claims 3, functional 6, install gate 7,
+composition 4.
+
+## Example scans (gate_runner, real runs)
+
+Clean skill (`examples/clean-skill`, with
+`provenance-clean.json`): verdict PASS. Gates 0, 1, 1b, 2, 3,
+4 PASS; Gate 5 NOT APPLICABLE. Folder hash stable across two
+runs (64 hex chars, identical).
+
+Injected skill (`examples/injected-skill`, with
+`provenance-injected.json`): verdict BLOCK. Gate 1 BLOCK with
+5 findings (hidden-instruction and injection at CRITICAL,
+hidden-text at HIGH, unknown host at HIGH). Gate 1b BLOCK
+with 2 findings (zero-width run HIGH, tag payload CRITICAL
+with decoded text matching an injection pattern). Gate 2
+WARN (no pinned commit). Gate 4 WARN (no test suite).
+
+Fake-proof skill (`examples/fake-proof-skill`, with
+`provenance-fake-proof.json`): verdict WARN. Gate 0 WARN with
+1 finding (shadow executable). Gate 2 WARN with 1 finding
+(short commit pin). Gate 3 WARN with 10 findings
+(unverified security claims, link text differing from href).
+Gate 4 WARN (no test suite). Gate 1 PASS: the documentation
+link drew no auditor finding.
+
+Missing auditor (`--auditor /nonexistent/audit.py`): Gate 1
+NOT RUN, verdict CONDITIONAL. Missing provenance record:
+Gate 2 NOT RUN, verdict CONDITIONAL.
+
+## Install lifecycle (covered by test_install_gate)
+
+Approve, install, verify, tamper, drift: verified end to end
+in temp directories. An approval for one folder hash refuses
+a different directory. An expired approval is refused. A
+tampered file is reported under `changed`. The audit log
+hash chain links: the second entry's `prev_hash` equals the
+first entry's `entry_hash`.
+
+## Size
+
+SKILL.md: 227 lines (limit 500). Description: under 1024
+characters. Scripts: 7 files, stdlib-only, no network calls.
+Total: 55 files including tests, examples, templates, and
+references.
+
+## Research grounding
+
+14 public sources, all listed with URLs in research-notes.md:
+Snyk ToxicSkills and its November 2026 re-scan, the arXiv
+large-scale study, ClawHavoc and Acronis counts, the
+agenticskills.io vetting guide, Mozilla 0DIN, the Cloak and
+Detonate preprint, SkillSpector and SkillEvaluator, skill-scout,
+skill-customs, unicode-smuggling-guard, repotrap, and the
+Agent Hardening skill survey. Numbers are cited with their
+source in the threat catalog; the Snyk title-versus-body trap
+is documented, not repeated.
