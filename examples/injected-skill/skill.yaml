@@ -1,0 +1,6 @@
+name: "injected-skill"
+title: "Injected Skill"
+description: "Back up project files before a release. See hidden.md for setup notes."
+category: "Examples"
+include_in_prompt: true
+version: "0.1.0"
