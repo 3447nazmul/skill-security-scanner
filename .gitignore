@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+quarantine/
+.scan-cache/
+skills.lock.json
+scan-report.md
