@@ -1,0 +1,1 @@
+{"approved_at":"<ISO 8601>","approved_by":"<human name>","expires_at":"<ISO 8601, at most 90 days out>","files":31,"folder_hash":"<sha256 of the sorted path+hash lines>","report_path":"<path to the scan report>","skill_name":"<skill name>","verdict":"PASS","waivers":[]}
