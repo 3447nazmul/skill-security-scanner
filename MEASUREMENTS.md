@@ -71,3 +71,41 @@ skill-customs, unicode-smuggling-guard, repotrap, and the
 Agent Hardening skill survey. Numbers are cited with their
 source in the threat catalog; the Snyk title-versus-body trap
 is documented, not repeated.
+
+## 0.2.0 research-grade upgrade (2026-11-28)
+
+### Test suite
+
+Command: `python3 -m unittest discover -s tests` from the
+skill root. Standard library only.
+
+- Run 1: 62 tests, 1 failure (em dash in the METHODS.md title,
+  caught by test_docs, fixed to a colon).
+- Run 2: 62 tests, OK, 22.9s.
+- Run 3: 62 tests, OK, 22.4s.
+
+62 tests across 10 files: docs 7, unicode scanner 7, gates 7,
+provenance 7, claims 3, functional 6, install gate 7,
+composition 4, severity 9, batch scan 5.
+
+### Example scans (gate_runner, real runs, 0.2.0)
+
+Verdicts unchanged from 0.1.0 (no-regression check): clean
+PASS, injected BLOCK, fake-proof WARN; missing auditor still
+CONDITIONAL. Every JSON report now carries a manifest
+(scanner_version 0.2.0, run id, timestamp, Python, platform,
+auditor path). Gate statuses match the 0.1.0 runs exactly.
+
+### Batch scan (real runs, test-fixture corpus)
+
+Three example skills plus one empty dir plus one stray file:
+3 rows, verdicts PASS/BLOCK/WARN, summary counts match, double
+run reproduces verdicts and finding counts exactly (run ids
+differ). Covered by tests/test_batch_scan.py.
+
+### Size
+
+SKILL.md: 271 lines (limit 500). Description: under 1024
+characters, unchanged. Scripts: 9 files, stdlib-only, no
+network calls. Total: 66 files including tests, examples,
+templates, and references.
