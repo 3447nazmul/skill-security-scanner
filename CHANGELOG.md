@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 - 2026-11-28
+
+Research-grade upgrade. The instrument for the skill-security
+study; no gate logic changed.
+
+- Batch scan (`scripts/batch_scan.py`): scan a corpus of skills
+  in one run, one JSONL row per skill plus a summary JSON, one
+  shared run id, corpus manifest support.
+- Severity normalization (`scripts/severity.py` + the rubric):
+  one CRITICAL/HIGH/MEDIUM/LOW scale for dataset counts, native
+  severities always kept beside normalized levels.
+- Run manifest in every JSON report (scanner version, run id,
+  timestamp, Python, platform, auditor path) and a `--run-id`
+  option on the gate runner.
+- METHODS.md, dataset schema, severity rubric, responsible
+  disclosure policy, and two-pass finding review protocol.
+- Nine stdlib-only scripts, no network, no API key.
+
 ## 0.1.0 - 2026-11-26
 
 Initial release.
