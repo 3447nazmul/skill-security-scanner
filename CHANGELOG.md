@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0, 2026-11-28 fix note (no version bump)
+
+Test robustness only; no gate logic changed.
+
+- Gate verdict tests and the batch-scan test now pass the auditor path
+  explicitly and skip when the sibling skill-auditor is absent, so the
+  suite passes in a sandboxed copy (Gate 4) as well as in place.
+
 ## 0.2.0 - 2026-11-28
 
 Research-grade upgrade. The instrument for the skill-security
