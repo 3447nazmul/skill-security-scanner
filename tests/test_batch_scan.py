@@ -11,6 +11,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "scripts", "batch_scan.py")
 EXAMPLES = os.path.join(ROOT, "examples")
+AUDITOR = os.path.join(ROOT, "..", "skill-auditor", "scripts", "audit.py")
+AUDITOR_EXISTS = os.path.exists(AUDITOR)
 
 PROVENANCE = {
     "clean-skill": "provenance-clean.json",
@@ -52,7 +54,7 @@ def write_manifest(base, corpus):
 
 def run_batch(corpus, out, summary, manifest=None):
     cmd = [sys.executable, SCRIPT, "--corpus", corpus,
-           "--out", out, "--summary", summary]
+           "--out", out, "--summary", summary, "--auditor", AUDITOR]
     if manifest:
         cmd += ["--manifest", manifest]
     proc = subprocess.run(cmd, stdout=subprocess.PIPE,
@@ -67,6 +69,8 @@ def read_rows(path):
 
 
 class TestBatchScan(unittest.TestCase):
+    @unittest.skipUnless(AUDITOR_EXISTS,
+                          "sibling skill-auditor not present (sandbox copy)")
     def test_corpus_rows_and_summary(self):
         with tempfile.TemporaryDirectory() as tmp:
             corpus = build_corpus(tmp)
