@@ -21,12 +21,15 @@ Exit codes: 0 = PASS, 1 = WARN, 2 = BLOCK or CONDITIONAL,
 import argparse
 import json
 import os
+import platform
 import re
+import secrets
 import stat
 import subprocess
 import sys
 import tarfile
 import zipfile
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_ROOT = os.path.dirname(HERE)
@@ -34,6 +37,31 @@ DEFAULT_AUDITOR = os.path.normpath(
     os.path.join(HERE, "..", "..", "skill-auditor", "scripts", "audit.py"))
 DEFAULT_KNOWN_NAMES = os.path.join(SKILL_ROOT, "references", "known-names.txt")
 MAX_BYTES = 1_000_000
+
+
+def scanner_version():
+    """Scanner version from skill.yaml, or "unknown" if unreadable."""
+    path = os.path.join(SKILL_ROOT, "skill.yaml")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return "unknown"
+    match = re.search(r'^version:\s*["\']?([^"\'\s]+)', text, re.M)
+    return match.group(1) if match else "unknown"
+
+
+def build_manifest(auditor, run_id):
+    """Run manifest: the reproducibility record for one scan."""
+    return {
+        "scanner": "skill-security-scanner",
+        "scanner_version": scanner_version(),
+        "scanned_at": datetime.now(timezone.utc).isoformat(),
+        "run_id": run_id,
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "auditor": auditor,
+    }
 
 DISCLAIMER = ("A clean scan is not proof of safety: a rule pack can "
               "only catch what it knows, and runtime-fetch payloads "
@@ -328,7 +356,9 @@ def compute_verdict(gates):
     return "PASS"
 
 
-def scan(root, auditor, record, known_names, compose, timeout):
+def scan(root, auditor, record, known_names, compose, timeout, run_id=None):
+    if run_id is None:
+        run_id = secrets.token_hex(8)
     gates = []
     gates.append(gate_inventory(root))
     gates.append(gate_static(root, auditor))
@@ -341,13 +371,19 @@ def scan(root, auditor, record, known_names, compose, timeout):
     folder_hash = gates[0].get("folder_hash")
     return {"skill": os.path.basename(os.path.abspath(root)), "path": root,
             "folder_hash": folder_hash, "verdict": verdict,
-            "disclaimer": DISCLAIMER, "gates": gates}
+            "disclaimer": DISCLAIMER, "gates": gates,
+            "manifest": build_manifest(auditor, run_id)}
 
 
 def render_markdown(report):
+    manifest = report.get("manifest") or {}
     lines = ["# Scan report: %s" % report["skill"], "",
              "Verdict: **%s**" % report["verdict"],
-             "Folder hash: `%s`" % (report["folder_hash"] or "unknown"), ""]
+             "Folder hash: `%s`" % (report["folder_hash"] or "unknown"),
+             "Scanner: skill-security-scanner %s (run %s, %s)" % (
+                 manifest.get("scanner_version", "unknown"),
+                 manifest.get("run_id", "unknown"),
+                 manifest.get("scanned_at", "unknown")), ""]
     for g in report["gates"]:
         lines.append("## Gate %s: %s - %s" % (g["gate"], g["name"], g["status"]))
         if g.get("error"):
@@ -378,6 +414,7 @@ def main(argv=None):
     p.add_argument("--known-names", default=DEFAULT_KNOWN_NAMES)
     p.add_argument("--compose", nargs="*", default=[])
     p.add_argument("--timeout", type=int, default=120)
+    p.add_argument("--run-id", default="")
     args = ap.parse_args(argv)
     if args.command == "scan":
         if not os.path.isdir(args.directory):
@@ -385,7 +422,8 @@ def main(argv=None):
             return 3
         known = args.known_names if os.path.isfile(args.known_names) else ""
         report = scan(args.directory, args.auditor, args.provenance,
-                      known, args.compose, args.timeout)
+                      known, args.compose, args.timeout,
+                      run_id=args.run_id or None)
         if args.json:
             print(json.dumps(report, indent=2, ensure_ascii=True))
         else:
