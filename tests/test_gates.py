@@ -10,10 +10,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "scripts", "gate_runner.py")
 EXAMPLES = os.path.join(ROOT, "examples")
 AUDITOR = os.path.join(ROOT, "..", "skill-auditor", "scripts", "audit.py")
+AUDITOR_EXISTS = os.path.exists(AUDITOR)
 
 
 def run_gate(directory, extra=None):
-    cmd = [sys.executable, SCRIPT, "scan", directory, "--json"]
+    cmd = [sys.executable, SCRIPT, "scan", directory, "--json",
+           "--auditor", AUDITOR]
     if extra:
         cmd += extra
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -29,6 +31,8 @@ def gate_status(report, gate):
 
 
 class TestGateVerdicts(unittest.TestCase):
+    @unittest.skipUnless(AUDITOR_EXISTS,
+                          "sibling skill-auditor not present (sandbox copy)")
     def test_clean_skill_passes(self):
         code, report = run_gate(
             os.path.join(EXAMPLES, "clean-skill"),
@@ -39,6 +43,8 @@ class TestGateVerdicts(unittest.TestCase):
             self.assertEqual(gate_status(report, gate), "PASS", gate)
         self.assertEqual(gate_status(report, 5), "NOT APPLICABLE")
 
+    @unittest.skipUnless(AUDITOR_EXISTS,
+                          "sibling skill-auditor not present (sandbox copy)")
     def test_injected_skill_blocked(self):
         code, report = run_gate(
             os.path.join(EXAMPLES, "injected-skill"),
@@ -48,6 +54,8 @@ class TestGateVerdicts(unittest.TestCase):
         self.assertEqual(gate_status(report, 1), "BLOCK")
         self.assertEqual(gate_status(report, "1b"), "BLOCK")
 
+    @unittest.skipUnless(AUDITOR_EXISTS,
+                          "sibling skill-auditor not present (sandbox copy)")
     def test_fake_proof_skill_warns(self):
         code, report = run_gate(
             os.path.join(EXAMPLES, "fake-proof-skill"),
