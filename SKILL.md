@@ -72,6 +72,37 @@ verify --lock <skills.lock.json> --dir <installed-dir>
 rescan <installed-dir>      full scan of an installed skill
 ```
 
+## Research mode
+
+For measuring many skills at once, with a dataset a reviewer
+can re-run:
+
+```text
+batch_scan --corpus <dir> --out <dataset.jsonl>
+           [--summary <summary.json>]
+           [--manifest <corpus-manifest.json>]
+```
+
+Each immediate subdirectory with a SKILL.md is one corpus item,
+scanned by the same gate runner with the same verdict rules.
+One JSONL row per skill, one summary JSON. Rows carry folder
+hashes, gate statuses, native and normalized severities, and
+the full finding list. The run manifest (scanner version, run
+id, timestamp, Python, platform, auditor path) is in every
+report and in the summary. Schema:
+`references/dataset-schema.md`. Severity scale:
+`references/severity-rubric.md`. Method, reproducibility, and
+limitations: `METHODS.md`.
+
+Two rules govern research use. First, every BLOCK and CRITICAL
+finding goes through the two-pass review in
+`references/review-protocol.md` before it counts as confirmed.
+Second, a live vulnerability follows
+`references/disclosure-policy.md`: the author is notified
+first, with a waiting period, before any public mention. A
+dataset without a corpus manifest is not a sampled corpus:
+its summary says so, and no sampling claim may be made from it.
+
 ## Gate 1: the static scan is not re-implemented here
 
 Gate 1 invokes the Verified Skill Auditor (`skill-auditor`
@@ -217,11 +248,24 @@ report and the operator decides with eyes open.
 - `references/known-scanners.md`: SkillSpector, SkillEvaluator,
   skill-scout, skill-customs, unicode-smuggling-guard, repotrap:
   what each covers and when to use it alongside this gate.
+- `references/severity-rubric.md`: the one severity scale for
+  dataset counts, the native-to-level mapping, and the
+  coarse-engine limitation.
+- `references/dataset-schema.md`: the batch-scan row and summary
+  schemas, field by field.
+- `references/disclosure-policy.md`: responsible disclosure for
+  live vulnerabilities: author first, waiting period, logged.
+- `references/review-protocol.md`: two-pass manual review of
+  BLOCK and CRITICAL findings before they count as confirmed.
+- `METHODS.md`: research method, reproducibility, limitations,
+  and ethics for the skill-security study.
 - `scripts/`: `gate_runner.py`, `unicode_scan.py`,
   `provenance_check.py`, `extract_claims.py`,
   `run_functional_tests.py`, `install_gate.py`,
-  `composition_check.py`. All stdlib-only.
+  `composition_check.py`, `batch_scan.py`, `severity.py`.
+  All stdlib-only.
 - `templates/`: scan report, lockfile, approval record,
-  override log, install decision.
+  override log, install decision, disclosure record,
+  finding review.
 - `examples/`: a clean skill (PASS), an injected skill (BLOCK),
   and a fake-proof skill (WARN/BLOCK) with their scan reports.
