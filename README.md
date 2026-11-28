@@ -65,8 +65,24 @@ scrubbed environment and a timeout.
 
 `SKILL.md` is the playbook. `references/` holds the threat
 catalog, the gate details, the verdict policy, the sandbox
-rules, the provenance checklist, and the known-scanner survey.
-`scripts/` holds the seven stdlib-only tools. `templates/`
-holds the report, lockfile, approval, override, and decision
-forms. `examples/` holds three worked skills with their scan
-reports: clean, injected, and fake-proof.
+rules, the provenance checklist, the known-scanner survey, the
+severity rubric, the dataset schema, the disclosure policy,
+and the review protocol. `METHODS.md` holds the research
+method. `scripts/` holds the nine stdlib-only tools.
+`templates/` holds the report, lockfile, approval, override,
+decision, disclosure, and review forms. `examples/` holds three
+worked skills with their scan reports: clean, injected, and
+fake-proof.
+
+## Research mode
+
+`scripts/batch_scan.py` scans a whole corpus directory into a
+JSONL dataset plus a summary JSON, with one shared run id and
+an optional corpus manifest (source, inclusion criteria,
+collection date, per-skill source URL and commit). Severity
+counts use the normalized scale in
+`references/severity-rubric.md`; the method, reproducibility
+check, and limitations are in `METHODS.md`. BLOCK and CRITICAL
+findings need the two-pass review before they count as
+confirmed, and live vulnerabilities follow the disclosure
+policy: author first, waiting period, logged.
