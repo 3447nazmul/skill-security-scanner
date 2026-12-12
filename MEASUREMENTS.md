@@ -109,3 +109,38 @@ SKILL.md: 271 lines (limit 500). Description: under 1024
 characters, unchanged. Scripts: 9 files, stdlib-only, no
 network calls. Total: 66 files including tests, examples,
 templates, and references.
+
+## 0.2.1 wording round (2026-12-12, local only)
+
+### Test suite
+
+Command: `python3 -m unittest discover -s tests` from the
+skill root. Standard library only.
+
+- Run 1: 66 tests, OK, 18.5s.
+- Run 2: 66 tests, OK, 17.1s.
+- Run 3 (verbose): 66 tests, OK.
+
+66 tests across 10 files: docs 7, unicode scanner 7, gates 11
+(7 prior + 4 new Gate 4 per-state explanation tests),
+provenance 7, claims 3, functional 6, install gate 7,
+composition 4, severity 9, batch scan 5. One pre-existing
+test updated: the batch-scan manifest version assertion now
+reads the version from skill.yaml instead of hardcoding
+0.2.0, so it tracks the bump.
+
+### Example scans (gate_runner, real runs, 0.2.1)
+
+Verdicts unchanged from 0.2.0 (no-regression check): clean
+PASS, injected BLOCK, fake-proof WARN; gate statuses match
+the 0.2.0 runs exactly. Manifests now carry
+scanner_version 0.2.1. The only finding-text change is the
+Gate 4 NO-SUITE explanation, now per-state: "No test suite
+found in the skill; nothing verifies the shipped code runs,
+so the skill is unproven." No verdict, severity, or finding
+count changed. Study counts stay tied to scanner v0.2.0;
+this version is local only, not pushed or submitted.
+
+### Size
+
+SKILL.md: 271 lines, unchanged. Total files unchanged.
