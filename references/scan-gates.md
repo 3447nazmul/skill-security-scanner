@@ -175,7 +175,13 @@ in code the skill ships as working: a broken script the
 SKILL.md promises is BLOCK; a failing optional example is WARN.
 A skill with no tests at all is WARN ("untested"), never PASS
 with a clean functional bill: the gate reports "no test suite
-found" and the operator decides.
+found" and the operator decides. Gate 4 reports one
+explanation per suite state: no suite found (nothing
+verifies the shipped code runs), a flaky suite (different
+results across the two runs), or a blocked dependency (the
+suite could not run because a dependency is missing in the
+sandbox). Each state is WARN with its own explanation; the
+state is recorded in the report.
 
 Pass condition: all syntax checks green, suite stable green
 (or no suite, waived), examples render.
