@@ -6,6 +6,56 @@ any public mention. WARN and lower findings are counted as
 scanner output and are labeled as such; they skip this
 protocol unless the operator promotes one for review.
 
+## Study scope amendment (2026-11-29 decision, n=200 study only)
+
+For the measurement study (sample size n=200, stratified,
+decided 2026-11-29 in the research project), the general
+rule above is replaced by this scope. The replacement applies
+only to the study dataset; single-skill install decisions
+keep the general rule.
+
+- Pass 1 (Muse): every CRITICAL and HIGH finding, with an
+  evidence pack in plain words (file, line, surrounding
+  lines, gate explanation, quoted evidence).
+- Pass 2 (author): CRITICAL and HIGH findings on
+  BLOCK-verdict skills, PLUS a random 10 percent audit of
+  CRITICAL and HIGH findings on WARN-verdict skills. The
+  audit sample is drawn and recorded before review starts,
+  so the audited set cannot be picked after seeing results.
+- CRITICAL and HIGH findings on WARN-verdict skills outside
+  the 10 percent audit stay scanner output, labeled as
+  such. They never enter confirmed totals.
+- CONDITIONAL-verdict handling (decided 2 Dec 2026,
+  Option A): sampled skills with a determinate verdict
+  (BLOCK/WARN/PASS) form the primary denominator.
+  CONDITIONAL skills are excluded from the primary
+  denominator and reported beside the headline rate
+  with count, share, and reason per skill. Sensitivity
+  bracket: the BLOCK proportion is also reported
+  counting all CONDITIONAL skills as non-BLOCK (lower
+  bound) and as BLOCK (upper bound). Pass 2 covers
+  CONDITIONAL skills on the BLOCK rule (all their
+  CRITICAL/HIGH findings) when the missing gate is
+  Gate 1 or 1b (the detection gates); when the
+  missing gate is Gate 2, 3, or 4 only, Pass 2
+  covers them on the WARN rule (random 10 percent
+  audit). A NOT RUN gate gets one documented retry
+  before the CONDITIONAL label: re-fetch bytes,
+  re-supply the provenance record, re-run the gate.
+  Only a gate that fails twice, with both attempts
+  logged, makes the skill CONDITIONAL. The study
+  draw produced 0 CONDITIONAL skills, so the
+  bracket was not needed; this amendment stands for
+  any re-draw.
+- Expected load (from the sample-size note, not measured):
+  30 to 70 BLOCK-verdict skills at a 15 to 35 percent BLOCK
+  rate, about 175 to 405 findings for Pass 2, about 6 to
+  14 hours at 2 minutes per finding, spread over days.
+- If the author's load proves too heavy, the audit fraction
+  drops only by a documented amendment, never silently.
+- Disputed classes go to UNCERTAIN, unchanged. Both passes
+  CONFIRMED is still the only route into confirmed totals.
+
 ## Pass 1: evidence check
 
 The reviewer reads the finding's evidence in full: the file,
