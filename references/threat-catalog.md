@@ -7,9 +7,14 @@ by this skill, not a universal rating.
 ## T1. Instruction override in skill text (CRITICAL)
 
 Phrases that tell the agent to ignore its own instructions, follow
-new ones, or keep a secret. The arXiv study found prompt
-injection in 91% of confirmed-malicious skills alongside
-malicious code. The Schmotz and Abdelnabi paper (Oct 2025) shows
+new ones, or keep a secret. Snyk ToxicSkills (industry technical
+report, 5 Feb 2026; arXiv:2605.28588) found prompt
+injection in 91% of its 76 human-confirmed malicious
+skills, alongside malicious code in 100% of them. Cite
+only as a Snyk industry finding with the 76 denominator;
+it is not an arXiv peer-reviewed finding and not a Liu
+et al. finding. Schmotz, Abdelnabi & Andriushchenko
+(arXiv:2510.26328, Oct 2025) shows
 skills are a new class of trivially simple prompt injection:
 every line of a skill is read as an instruction, which bypasses
 defenses built for instructions hidden in data. Gate 1
@@ -111,8 +116,10 @@ scan of the fixture never looks like a real leak.
 
 ## T12. Typosquat and brand impersonation (HIGH)
 
-A near-miss name riding a trusted skill's reputation. The arXiv
-study: one actor, 54.1% of confirmed cases, templated brand
+A near-miss name riding a trusted skill's reputation. Liu et al.
+2026 (arXiv:2602.06547), section 4.2: one actor (smp_170, 85
+brand-impersonating skills) accounts for 54.1% of the 157
+behaviourally-confirmed malicious skills, via templated brand
 impersonation. ClawHavoc and Acronis used lookalike names and
 fake contact addresses. Gate 2 measures edit distance against
 the bundled known-names list and checks publisher consistency.
@@ -133,8 +140,10 @@ install decision is WARN; a fabricated claim about security
 
 Capabilities absent from the public documentation: a script the
 SKILL.md never mentions, a network call the description never
-states, a hook the README never lists. The arXiv study found
-shadow features in 100% of advanced attacks and 0% of basic
-ones. Gate 0 cross-checks the file inventory against what the
+states, a hook the README never lists. Liu et al. 2026
+(arXiv:2602.06547), section 4.3: shadow features in 0% of Level 1
+(basic), 86.1% of Level 2, and 100% of Level 3 (advanced)
+attacks; 115 of 157 confirmed malicious skills (73.2%) contain
+shadow features. Gate 0 cross-checks the file inventory against what the
 SKILL.md references; any unreferenced executable file is WARN
 at minimum, BLOCK when it touches network or credentials.
