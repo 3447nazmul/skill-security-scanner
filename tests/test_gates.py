@@ -98,5 +98,45 @@ class TestGateVerdicts(unittest.TestCase):
         self.assertEqual(len(r1["folder_hash"]), 64)
 
 
+class TestGate4SuiteStateExplanations(unittest.TestCase):
+    """Gate 4 reports one explanation per suite state (0.2.1)."""
+
+    def _gate4_with_suite_status(self, status):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "gate_runner_under_test",
+            os.path.join(ROOT, "scripts", "gate_runner.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        report = {"syntax": [], "suite": {"status": status},
+                  "status": "WARN", "written_files": []}
+        module._run_json = lambda cmd: (1, report, "")
+        return module.gate_functional(os.path.join(EXAMPLES, "clean-skill"), 120)
+
+    def test_no_suite_explanation_names_missing_suite(self):
+        result = self._gate4_with_suite_status("NO-SUITE")
+        self.assertEqual(result["status"], "WARN")
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertEqual(result["findings"][0]["severity"], "WARN")
+        self.assertIn("No test suite found", result["findings"][0]["explanation"])
+
+    def test_flaky_explanation_names_flaky_suite(self):
+        result = self._gate4_with_suite_status("FLAKY")
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertIn("flaky", result["findings"][0]["explanation"])
+
+    def test_blocked_dependency_explanation_names_blocked_suite(self):
+        result = self._gate4_with_suite_status("BLOCKED-DEPENDENCY")
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertIn("could not run", result["findings"][0]["explanation"])
+        self.assertNotIn("No test suite found",
+                         result["findings"][0]["explanation"])
+
+    def test_explanations_differ_by_state(self):
+        texts = {status: self._gate4_with_suite_status(status)["findings"][0]["explanation"]
+                 for status in ("NO-SUITE", "FLAKY", "BLOCKED-DEPENDENCY")}
+        self.assertEqual(len(set(texts.values())), 3)
+
+
 if __name__ == "__main__":
     unittest.main()
