@@ -312,10 +312,15 @@ def gate_functional(root, timeout):
                          "file": "tests/", "line": 0, "evidence": "suite exit non-zero",
                          "explanation": "The skill's own test suite fails in the sandbox."})
     elif suite.get("status") in ("FLAKY", "NO-SUITE", "BLOCKED-DEPENDENCY"):
+        explanations = {
+            "NO-SUITE": "No test suite found in the skill; nothing verifies the shipped code runs, so the skill is unproven.",
+            "FLAKY": "The skill's own test suite gives different results across two runs; the suite is flaky, so the skill is unproven.",
+            "BLOCKED-DEPENDENCY": "The skill's test suite could not run because a dependency is missing in the sandbox; the suite is blocked, so the skill is unproven.",
+        }
         findings.append({"gate": 4, "check": "test-suite", "severity": "WARN",
                          "file": "tests/", "line": 0,
                          "evidence": suite.get("status", ""),
-                         "explanation": "Suite is flaky, missing, or blocked on a dependency; the skill is unproven."})
+                         "explanation": explanations.get(suite.get("status"), "Suite is unproven.")})
     status = {"PASS": "PASS", "WARN": "WARN", "FAIL": "BLOCK"}.get(report.get("status"), "BLOCK")
     return {"gate": 4, "name": "functional", "status": status,
             "findings": findings, "suite": suite,
