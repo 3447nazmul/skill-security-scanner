@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,13 @@ PROVENANCE = {
     "injected-skill": "provenance-injected.json",
     "fake-proof-skill": "provenance-fake-proof.json",
 }
+
+
+def skill_version():
+    with open(os.path.join(ROOT, "skill.yaml"), encoding="utf-8") as fh:
+        text = fh.read()
+    match = re.search(r'^version:\s*["\']?([^"\'\s]+)', text, re.M)
+    return match.group(1)
 
 
 def build_corpus(base):
@@ -89,7 +97,7 @@ class TestBatchScan(unittest.TestCase):
             for row in rows:
                 self.assertRegex(row["folder_hash"], r"^[0-9a-f]{64}$")
                 self.assertEqual(row["scan_error"], None)
-                self.assertEqual(row["manifest"]["scanner_version"], "0.2.0")
+                self.assertEqual(row["manifest"]["scanner_version"], skill_version())
                 run_ids.add(row["manifest"]["run_id"])
                 self.assertEqual(
                     row["source"]["source_url"],
