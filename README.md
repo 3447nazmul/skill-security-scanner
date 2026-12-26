@@ -74,6 +74,21 @@ decision, disclosure, and review forms. `examples/` holds three
 worked skills with their scan reports: clean, injected, and
 fake-proof.
 
+## Why this gate exists (December 2026)
+
+Malicious skills went industrial in December 2026: JFrog's
+LeaderboardCoup disclosure counted roughly 9,000-10,000 counterfeit
+skills on skills.sh with over 101 million faked install counts,
+spoofing popular names to drop a Windows infostealer; Vercel's
+21 Dec bulletin and OpenClaw's 23 Dec pause of skills.sh listings
+followed. A familiar name, a high ranking, and a passing scan each
+failed as proof of safety - which is why this gate approves exact
+bytes by hash and re-verifies for drift instead of trusting a
+listing. The measurement study behind this scanner is published:
+Haque, M. N. (2026), "How safe are the public skills AI agents
+install? A three-frame measurement study", Zenodo,
+doi:10.5281/zenodo.25646132 (CC BY 4.0).
+
 ## Research mode
 
 `scripts/batch_scan.py` scans a whole corpus directory into a
