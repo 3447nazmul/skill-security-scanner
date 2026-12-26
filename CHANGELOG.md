@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.2, 2026-12-26
+
+Documentation only; no verdict rule, severity, or finding count
+changed, and skill.yaml stays 0.2.1 until a code change ships.
+
+- README: December 2026 LeaderboardCoup campaign note (JFrog
+  disclosure, ~9,000-10,000 counterfeit skills.sh listings, 101M+
+  faked installs; Vercel 21 Dec bulletin; OpenClaw 23 Dec pause)
+  and citation of the published measurement study
+  (doi:10.5281/zenodo.25646132).
+
 ## 0.2.1, 2026-12-12
 
 Wording and attribution only; no verdict rule, severity, or
