@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3, 2027-01-02
+
+Documentation only; no verdict rule, severity, or finding count
+changed, and skill.yaml stays 0.2.1 until a code change ships.
+
+- README: 1 Jan 2027 Neo Security wave (799 skills in 102 live
+  GitHub repositories, published clean then poisoned within a
+  13-minute window) added to the threat note.
+
 ## 0.2.2, 2026-12-26
 
 Documentation only; no verdict rule, severity, or finding count
