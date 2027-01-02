@@ -74,7 +74,7 @@ decision, disclosure, and review forms. `examples/` holds three
 worked skills with their scan reports: clean, injected, and
 fake-proof.
 
-## Why this gate exists (December 2026)
+## Why this gate exists (December 2026 - January 2027)
 
 Malicious skills went industrial in December 2026: JFrog's
 LeaderboardCoup disclosure counted roughly 9,000-10,000 counterfeit
@@ -84,7 +84,11 @@ spoofing popular names to drop a Windows infostealer; Vercel's
 followed. A familiar name, a high ranking, and a passing scan each
 failed as proof of safety - which is why this gate approves exact
 bytes by hash and re-verifies for drift instead of trusting a
-listing. The measurement study behind this scanner is published:
+listing. It did not end there: on 1 Jan 2027 Neo Security reported
+a new wave of 799 skills in 102 live GitHub repositories that were
+published clean and poisoned about seven hours later, within a
+13-minute window - a one-time scan of a clean first version would
+have passed every one. The measurement study behind this scanner is published:
 Haque, M. N. (2026), "How safe are the public skills AI agents
 install? A three-frame measurement study", Zenodo,
 doi:10.5281/zenodo.25646132 (CC BY 4.0).
